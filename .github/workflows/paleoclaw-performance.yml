@@ -117,6 +117,19 @@ jobs:
       secret_eligible: ${{ steps.candidate_trust.outputs.secret_eligible }}
       cache_write_allowed: ${{ steps.candidate_trust.outputs.cache_write_allowed }}
     steps:
+      # Root checkout first: a later actions/checkout at the workspace root
+      # would delete the already-checked-out subdirectory tree (checkout v7
+      # wipes a non-empty non-repository directory even with clean:false),
+      # while a subdirectory checkout never touches the workspace root.
+      - name: Checkout git-owner composite
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          sparse-checkout: .github/actions/git-owner
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Prepare Git owner
+        uses: ./.github/actions/git-owner
       - name: Checkout target metadata
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -129,19 +142,6 @@ jobs:
           sparse-checkout-cone-mode: false
           fetch-depth: 1
           persist-credentials: false
-      # `uses: ./.github/actions/git-owner` resolves from the workspace root,
-      # so the composite must be materialized there even though the target
-      # checkout lands in a subdirectory. clean:false keeps that target tree.
-      - name: Checkout git-owner composite
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.workflow_sha }}
-          sparse-checkout: .github/actions/git-owner
-          clean: false
-          fetch-depth: 1
-          persist-credentials: false
-      - name: Prepare Git owner
-        uses: ./.github/actions/git-owner
 
       - name: Setup supported Node runtime
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -1172,6 +1172,21 @@ jobs:
           fi
           echo "run=$run_lane" >> "$GITHUB_OUTPUT"
 
+      # Root checkout before any subdirectory checkout: a later workspace-root
+      # actions/checkout deletes non-repository workspace contents even with
+      # clean:false (checkout v7 behavior), so the composite is materialized
+      # while the workspace is still empty.
+      - name: Checkout git-owner composite
+        if: steps.lane.outputs.run == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          sparse-checkout: .github/actions/git-owner
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Prepare Git owner
+        if: steps.lane.outputs.run == 'true'
+        uses: ./.github/actions/git-owner
       - name: Checkout performance publisher helper
         if: steps.lane.outputs.run == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -1184,19 +1199,6 @@ jobs:
           sparse-checkout-cone-mode: false
           fetch-depth: 1
           persist-credentials: false
-      # `uses: ./.github/actions/git-owner` resolves from the workspace root;
-      # the checkout above lands in a subdirectory.
-      - name: Checkout git-owner composite
-        if: steps.lane.outputs.run == 'true'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.workflow_sha }}
-          sparse-checkout: .github/actions/git-owner
-          clean: false
-          fetch-depth: 1
-          persist-credentials: false
-      - name: Prepare Git owner
-        if: steps.lane.outputs.run == 'true'
         uses: ./.github/actions/git-owner
 
       - name: Resolve Kova artifact
