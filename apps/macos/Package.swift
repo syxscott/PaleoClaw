@@ -23,7 +23,7 @@ let package = Package(
         // Peekaboo and the AXorcist it pulls in are external repositories. Their
         // coordinates must not follow this fork's brand, or the package graph
         // cannot be resolved at all.
-        .package(url: "https://github.com/openclaw/Peekaboo.git", exact: "4.9.8"),
+        .package(url: "https://github.com/openclaw/Peekaboo.git", exact: "4.9.10"),
         .package(url: "https://github.com/pointfreeco/swift-concurrency-extras", from: "1.4.1"),
         .package(path: "../shared/OpenClawKit"),
         .package(path: "../shared/OpenClawMLXTTSProtocol"),
