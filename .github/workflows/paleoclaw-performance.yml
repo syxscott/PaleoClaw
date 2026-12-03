@@ -131,12 +131,13 @@ jobs:
           persist-credentials: false
       # `uses: ./.github/actions/git-owner` resolves from the workspace root,
       # so the composite must be materialized there even though the target
-      # checkout lands in a subdirectory.
+      # checkout lands in a subdirectory. clean:false keeps that target tree.
       - name: Checkout git-owner composite
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           sparse-checkout: .github/actions/git-owner
+          clean: false
           fetch-depth: 1
           persist-credentials: false
       - name: Prepare Git owner
@@ -1191,6 +1192,7 @@ jobs:
         with:
           ref: ${{ github.workflow_sha }}
           sparse-checkout: .github/actions/git-owner
+          clean: false
           fetch-depth: 1
           persist-credentials: false
       - name: Prepare Git owner
