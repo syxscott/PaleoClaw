@@ -129,7 +129,16 @@ jobs:
           sparse-checkout-cone-mode: false
           fetch-depth: 1
           persist-credentials: false
-      # The local git-owner composite needs its files materialized first.
+      # `uses: ./.github/actions/git-owner` resolves from the workspace root,
+      # so the composite must be materialized there even though the target
+      # checkout lands in a subdirectory.
+      - name: Checkout git-owner composite
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          sparse-checkout: .github/actions/git-owner
+          fetch-depth: 1
+          persist-credentials: false
       - name: Prepare Git owner
         uses: ./.github/actions/git-owner
 
@@ -1174,7 +1183,16 @@ jobs:
           sparse-checkout-cone-mode: false
           fetch-depth: 1
           persist-credentials: false
-      # The local git-owner composite needs its files materialized first.
+      # `uses: ./.github/actions/git-owner` resolves from the workspace root;
+      # the checkout above lands in a subdirectory.
+      - name: Checkout git-owner composite
+        if: steps.lane.outputs.run == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          sparse-checkout: .github/actions/git-owner
+          fetch-depth: 1
+          persist-credentials: false
       - name: Prepare Git owner
         if: steps.lane.outputs.run == 'true'
         uses: ./.github/actions/git-owner
