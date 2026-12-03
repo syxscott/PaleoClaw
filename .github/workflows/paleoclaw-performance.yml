@@ -1199,7 +1199,6 @@ jobs:
           sparse-checkout-cone-mode: false
           fetch-depth: 1
           persist-credentials: false
-        uses: ./.github/actions/git-owner
 
       - name: Resolve Kova artifact
         id: artifact
