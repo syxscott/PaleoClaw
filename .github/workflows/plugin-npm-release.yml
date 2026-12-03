@@ -836,7 +836,9 @@ jobs:
           ) {
             fail(`Packed package version mismatch: expected ${process.env.PACKAGE_VERSION}.`);
           }
-          if (packageJson.openclaw?.install?.npmSpec !== process.env.INSTALL_NPM_SPEC) {
+          // Extension package.json files carry the rebranded `paleoclaw`
+          // manifest key (upstream uses `openclaw`).
+          if (packageJson.paleoclaw?.install?.npmSpec !== process.env.INSTALL_NPM_SPEC) {
             fail(`Packed npm install route mismatch: expected ${process.env.INSTALL_NPM_SPEC}.`);
           }
           if (repositoryUrl !== "https://github.com/syxscott/PaleoClaw") {
@@ -1238,7 +1240,7 @@ jobs:
             packageJson.version !== process.env.PACKAGE_VERSION ||
             manifest.package.name !== process.env.PACKAGE_NAME ||
             manifest.package.version !== process.env.PACKAGE_VERSION ||
-            packageJson.openclaw?.install?.npmSpec !== process.env.INSTALL_NPM_SPEC ||
+            packageJson.paleoclaw?.install?.npmSpec !== process.env.INSTALL_NPM_SPEC ||
             manifest.package.installNpmSpec !== process.env.INSTALL_NPM_SPEC ||
             manifest.package.publishTag !== process.env.PUBLISH_TAG ||
             repositoryUrl !== "https://github.com/syxscott/PaleoClaw" ||

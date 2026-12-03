@@ -877,7 +877,7 @@ jobs:
             echo "Frozen target without an @paleoclaw/ai dependency contains unexpected AI runtime artifacts." >&2
             exit 1
           fi
-          if [[ -f packages/gateway-protocol/package.json ]] && node -e 'const pkg = require("./packages/gateway-protocol/package.json"); process.exit(pkg.openclaw?.release?.publishToNpm === true ? 0 : 1)'; then
+          if [[ -f packages/gateway-protocol/package.json ]] && node -e 'const pkg = require("./packages/gateway-protocol/package.json"); process.exit(pkg.paleoclaw?.release?.publishToNpm === true ? 0 : 1)'; then
             if [[ "$SEEN_GATEWAY_PROTOCOL_TARBALL" != "true" ]]; then
               echo "Prepared @paleoclaw/gateway-protocol tarball is missing from the manifest." >&2
               exit 1
@@ -886,7 +886,7 @@ jobs:
             echo "Frozen target without a publishable @paleoclaw/gateway-protocol package contains unexpected artifacts." >&2
             exit 1
           fi
-          if [[ -f packages/gateway-client/package.json ]] && node -e 'const pkg = require("./packages/gateway-client/package.json"); process.exit(pkg.openclaw?.release?.publishToNpm === true ? 0 : 1)'; then
+          if [[ -f packages/gateway-client/package.json ]] && node -e 'const pkg = require("./packages/gateway-client/package.json"); process.exit(pkg.paleoclaw?.release?.publishToNpm === true ? 0 : 1)'; then
             if [[ "$SEEN_GATEWAY_CLIENT_TARBALL" != "true" ]]; then
               echo "Prepared @paleoclaw/gateway-client tarball is missing from the manifest." >&2
               exit 1
