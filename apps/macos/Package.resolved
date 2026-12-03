@@ -1,13 +1,13 @@
 {
-  "originHash" : "649e47091af03a2164657eb0d16e32197a2c0d32dd1c3f880216fdcbc0d75a9e",
+  "originHash" : "b7c1eccfe1207fd2672c9edb8cd2070f952869c2e55acdd8d3490c333061aa9b",
   "pins" : [
     {
       "identity" : "axorcist",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/openclaw/AXorcist.git",
       "state" : {
-        "revision" : "6322e77a934e42f95ec912a32bdc9af014b5524e",
-        "version" : "0.2.2"
+        "revision" : "56b7913b90de6d1514fc7df1670983b2d57f4b93",
+        "version" : "0.2.3"
       }
     },
     {
@@ -60,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/openclaw/Peekaboo.git",
       "state" : {
-        "revision" : "70dbc4183f390a5a72d5dc01d8a77eb672217070",
-        "version" : "4.9.8"
+        "revision" : "fa2f76ed24ea8bc76e0f000124c909e96db3e29d",
+        "version" : "4.9.10"
       }
     },
     {
@@ -105,8 +105,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-log.git",
       "state" : {
-        "revision" : "e3da04078777e6a1b72ce19981fbd6539b0847d8",
-        "version" : "1.17.0"
+        "revision" : "c7413d967b97aae67c46452bf7645bdb7b200e8e",
+        "version" : "1.17.2"
       }
     },
     {
